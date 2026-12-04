@@ -17,7 +17,7 @@
   "yapchat.ui.tab.advanced": "Gelişmiş",
   "yapchat.ui.enabled.on": "Mod açık",
   "yapchat.ui.enabled.off": "Mod kapalı",
-  "yapchat.ui.enabled.desc": "Modu tamamen aç veya kapat",
+  "yapchat.ui.enabled.desc": "Yap Chat sohbetini aç veya kapat. Baloncukların kendi anahtarı var",
   "yapchat.ui.reset": "Hepsini sıfırla",
   "yapchat.ui.reset.confirm": "Sıfırlamak için tekrar tıkla",
   "yapchat.ui.open_config": "Yapılandırma klasörü",

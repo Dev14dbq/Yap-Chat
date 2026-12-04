@@ -17,7 +17,7 @@
   "yapchat.ui.tab.advanced": "Avançado",
   "yapchat.ui.enabled.on": "Mod ativo",
   "yapchat.ui.enabled.off": "Mod desligado",
-  "yapchat.ui.enabled.desc": "Liga ou desliga o mod inteiro",
+  "yapchat.ui.enabled.desc": "Liga ou desliga o chat do Yap Chat. Os balões têm o seu próprio interruptor",
   "yapchat.ui.reset": "Redefinir tudo",
   "yapchat.ui.reset.confirm": "Clica de novo para redefinir",
   "yapchat.ui.open_config": "Pasta de config.",
