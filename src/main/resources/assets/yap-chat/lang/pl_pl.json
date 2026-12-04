@@ -17,7 +17,7 @@
   "yapchat.ui.tab.advanced": "Zaawansowane",
   "yapchat.ui.enabled.on": "Mod włączony",
   "yapchat.ui.enabled.off": "Mod wyłączony",
-  "yapchat.ui.enabled.desc": "Włącz lub wyłącz cały mod",
+  "yapchat.ui.enabled.desc": "Włącz lub wyłącz czat Yap Chat. Dymki mają osobny przełącznik",
   "yapchat.ui.reset": "Zresetuj wszystko",
   "yapchat.ui.reset.confirm": "Kliknij ponownie, aby zresetować",
   "yapchat.ui.open_config": "Folder konfiguracji",
