@@ -260,6 +260,7 @@ public class YapChatSettingsScreen extends Screen {
 			}
 			case APPEARANCE -> {
 				addPreview(chatPreview(), CHAT_PREVIEW_H);
+				rows.add(row("chat_enabled", new Toggle(() -> hud().isChatEnabled(), v -> hud().setChatEnabled(v))));
 				rows.add(header("section.layout"));
 				rows.add(new Row(t("position"), t("position.desc"), 54, false,
 						new PositionPicker(() -> hud().getChatPosition(), v -> hud().setChatPosition(v))));

@@ -65,9 +65,9 @@ public final class ChatBubbles {
 		BUBBLES.values().forEach(d -> d.removeIf(b -> now - b.time > life));
 		BUBBLES.values().removeIf(Deque::isEmpty);
 		drawnLastFrame = 0;
-		// Bubbles have their own switch: they also work with the Yap Chat HUD turned off
-		// (vanilla chat is shown then), for people who only want the bubbles.
-		if (BUBBLES.isEmpty() || !hud.isBubblesEnabled()) return;
+		// The master switch turns the whole mod off. Bubbles have their own switch and keep
+		// working when only Yap Chat's chat is off (vanilla chat is shown then).
+		if (BUBBLES.isEmpty() || !hud.isEnabled() || !hud.isBubblesEnabled()) return;
 		if (mc.level == null || mc.player == null) return; // HUD layers are skipped anyway when the GUI is hidden (F1)
 
 		int sw = g.guiWidth(), sh = g.guiHeight();

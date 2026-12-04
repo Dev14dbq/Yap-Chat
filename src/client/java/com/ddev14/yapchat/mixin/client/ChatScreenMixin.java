@@ -27,7 +27,7 @@ public abstract class ChatScreenMixin extends Screen {
 	private void onMouseScrolled(double mouseX, double mouseY, double deltaX, double deltaY, CallbackInfoReturnable<Boolean> cir) {
 		// Перехватываем прокрутку мыши для истории чата
 		YapChatHud hud = YapChatModClient.getHud();
-		if (hud != null) {
+		if (hud != null && hud.isChatActive()) {
 			// Используем deltaY для вертикальной прокрутки
 			hud.handleMouseScroll(deltaY);
 		}
@@ -38,7 +38,7 @@ public abstract class ChatScreenMixin extends Screen {
 		// Обрабатываем клик по сжатым сообщениям
 		if (!handled && event.button() == 0) { // Левая кнопка мыши
 			YapChatHud hud = YapChatModClient.getHud();
-			if (hud != null) {
+			if (hud != null && hud.isChatActive()) {
 				if (hud.handleMessageClick(event.x(), event.y())) {
 					// Клик обработан, отменяем дальнейшую обработку
 					cir.setReturnValue(true);
@@ -52,7 +52,7 @@ public abstract class ChatScreenMixin extends Screen {
 	@Inject(at = @At("TAIL"), method = "render")
 	private void yapchat$hoverTooltip(GuiGraphics g, int mouseX, int mouseY, float delta, CallbackInfo ci) {
 		YapChatHud hud = YapChatModClient.getHud();
-		if (hud == null) return;
+		if (hud == null || !hud.isChatActive()) return;
 		Style style = ChatHudClickDispatch.styleUnderMouse(hud, mouseX, mouseY);
 		HoverEvent hover = style == null ? null : style.getHoverEvent();
 		if (hover == null) return;
