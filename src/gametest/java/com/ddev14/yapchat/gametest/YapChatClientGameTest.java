@@ -126,14 +126,23 @@ public class YapChatClientGameTest implements FabricClientGameTest {
 			ctx.waitTicks(2);
 			ctx.takeScreenshot("yap-chat-bubble-tooltip");
 			ctx.runOnClient(mc -> com.ddev14.yapchat.YapChatModClient.getHud().setBubbleStyle(com.ddev14.yapchat.bubble.BubbleStyle.DARK));
-			// Bubbles keep working with the Yap Chat HUD switched off (only vanilla chat + bubbles).
+			// Chat switch (Appearance) off: vanilla chat is shown, bubbles keep working.
+			ctx.runOnClient(mc -> com.ddev14.yapchat.YapChatModClient.getHud().setChatEnabled(false));
+			ctx.runOnClient(mc -> mc.getConnection().sendChat("bubble with our chat off"));
+			ctx.waitTicks(10);
+			int bubblesChatOff = ctx.computeOnClient(mc -> com.ddev14.yapchat.bubble.ChatBubbles.drawnLastFrame());
+			ctx.takeScreenshot("yap-chat-chat-off");
+			ctx.runOnClient(mc -> com.ddev14.yapchat.YapChatModClient.getHud().setChatEnabled(true));
+			if (bubblesChatOff < 1) failures.add("FAIL chat switch off: no bubble was drawn");
+			// Master switch off: the whole mod is off, no bubbles either.
 			ctx.runOnClient(mc -> com.ddev14.yapchat.YapChatModClient.getHud().setEnabled(false));
 			ctx.runOnClient(mc -> mc.getConnection().sendChat("bubble with the mod off"));
 			ctx.waitTicks(10);
-			int bubblesOff = ctx.computeOnClient(mc -> com.ddev14.yapchat.bubble.ChatBubbles.drawnLastFrame());
-			ctx.takeScreenshot("yap-chat-bubble-hud-off");
+			int bubblesModOff = ctx.computeOnClient(mc -> com.ddev14.yapchat.bubble.ChatBubbles.drawnLastFrame());
+			ctx.takeScreenshot("yap-chat-mod-off");
 			ctx.runOnClient(mc -> com.ddev14.yapchat.YapChatModClient.getHud().setEnabled(true));
-			if (bubblesOff < 1) failures.add("FAIL bubbles with the HUD off: no bubble was drawn");
+			if (bubblesModOff != 0) failures.add("FAIL mod switch off: " + bubblesModOff + " bubbles still drawn");
+			System.out.println("[yap-chat test] switches: chat-off bubbles=" + bubblesChatOff + ", mod-off bubbles=" + bubblesModOff);
 			ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
 
 			// "Reset all" resets after two clicks with a real mouse.

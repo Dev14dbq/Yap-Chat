@@ -48,6 +48,8 @@ public class YapChatHud {
 
 	// Флаг включения/выключения мода (фильтр чата - блокировка стандартного чата)
 	boolean enabled = true;
+	/** Yap Chat's own chat (Appearance tab). Off: vanilla chat is shown, bubbles keep working. */
+	boolean chatEnabled = true;
 	
 	// Флаг изменения текста сообщений (true = изменять форматирование, false = показывать как есть)
 	boolean modifyMessageText = true;
@@ -171,7 +173,7 @@ public class YapChatHud {
 	public void onHudRender(GuiGraphicsExtractor guiGraphics) {
 		// Показываем чат только если он включен
 		// Но сообщения продолжают сохраняться даже когда чат выключен
-		if (!enabled) {
+		if (!isChatActive()) {
 			return;
 		}
 		Minecraft minecraft = Minecraft.getInstance();
@@ -286,6 +288,24 @@ public class YapChatHud {
 		return enabled;
 	}
 
+	public boolean isChatEnabled() {
+		return chatEnabled;
+	}
+
+	/** Yap Chat draws the chat itself: the mod and its chat are both on. Otherwise vanilla chat is used. */
+	public boolean isChatActive() {
+		return enabled && chatEnabled;
+	}
+
+	public void setChatEnabled(boolean v) {
+		boolean wasActive = isChatActive();
+		this.chatEnabled = v;
+		if (!wasActive && isChatActive()) {
+			clearVanillaChat();
+		}
+		YapChatConfig.save(this);
+	}
+
 	/**
 	 * Получить прозрачность фона (0.0 - 1.0)
 	 */
@@ -305,12 +325,12 @@ public class YapChatHud {
 	 * Установить состояние включения/выключения мода
 	 */
 	public void setEnabled(boolean enabled) {
-		boolean wasEnabled = this.enabled;
+		boolean wasActive = isChatActive();
 		this.enabled = enabled;
 		
 		// Если чат был выключен, а теперь включен - очищаем стандартный чат
 		// чтобы старые сообщения не отображались там
-		if (!wasEnabled && enabled) {
+		if (!wasActive && isChatActive()) {
 			clearVanillaChat();
 		}
 		YapChatConfig.save(this);
@@ -400,6 +420,7 @@ public class YapChatHud {
 	 */
 	public void resetSettings() {
 		this.enabled = true;
+		this.chatEnabled = true;
 		this.backgroundOpacity = 0.3f;
 		this.modifyMessageText = true;
 		this.displayTimeSeconds = 5;
