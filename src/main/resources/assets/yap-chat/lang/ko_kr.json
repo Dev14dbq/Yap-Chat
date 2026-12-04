@@ -17,7 +17,7 @@
   "yapchat.ui.tab.advanced": "고급",
   "yapchat.ui.enabled.on": "모드 켜짐",
   "yapchat.ui.enabled.off": "모드 꺼짐",
-  "yapchat.ui.enabled.desc": "모드 전체를 켜거나 끕니다",
+  "yapchat.ui.enabled.desc": "Yap Chat 채팅을 켜거나 끕니다. 말풍선은 따로 켜고 끕니다",
   "yapchat.ui.reset": "모두 초기화",
   "yapchat.ui.reset.confirm": "한 번 더 누르면 초기화",
   "yapchat.ui.open_config": "설정 폴더",
