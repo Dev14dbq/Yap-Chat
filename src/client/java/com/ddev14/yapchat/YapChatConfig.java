@@ -60,6 +60,7 @@ final class YapChatConfig {
 		boolean antiSpamEnabled;
 		boolean modifyMessageText;
 		boolean enabled = true;
+		Boolean chatEnabled;
 		// Иконки (item ID)
 		String iconSystem       = "minecraft:stick";
 		String iconError        = "minecraft:barrier";
@@ -106,6 +107,9 @@ final class YapChatConfig {
 				+ "  // Enable or disable Yap Chat entirely.\n"
 				+ "  // When disabled, the vanilla Minecraft chat is used instead.\n"
 				+ "  \"enabled\": " + hud.isEnabled() + ",\n"
+				+ "\n"
+				+ "  // Yap Chat's own chat. false = vanilla chat is shown, chat bubbles keep working.\n"
+				+ "  \"chatEnabled\": " + hud.isChatEnabled() + ",\n"
 
 				+ "\n"
 				+ "  // Modify message text (stylization, reformatting).\n"
@@ -254,6 +258,7 @@ final class YapChatConfig {
 			hud.antiSpamEnabled = d.antiSpamEnabled;
 			hud.modifyMessageText = d.modifyMessageText;
 			hud.enabled = d.enabled;
+			if (d.chatEnabled != null) hud.chatEnabled = d.chatEnabled;
 			hud.iconSystem       = nonNull(d.iconSystem,       "minecraft:stick");
 			hud.iconError        = nonNull(d.iconError,        "minecraft:barrier");
 			hud.iconSleep        = nonNull(d.iconSleep,        "minecraft:red_bed");

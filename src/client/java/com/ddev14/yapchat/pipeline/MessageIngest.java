@@ -34,10 +34,10 @@ public final class MessageIngest {
 			// The action bar belongs to vanilla. Only bed/sleep notices are worth keeping in chat.
 			if (msg.type() != MessageType.SLEEP) return true;
 			store(hud, msg);
-			return !hud.isEnabled();
+			return !hud.isChatActive();
 		}
 		store(hud, msg);
-		boolean vanillaContinues = !hud.isEnabled();
+		boolean vanillaContinues = !hud.isChatActive();
 		vanillaAddsCapturedSystemMessage = vanillaContinues;
 		return vanillaContinues;
 	}
@@ -54,7 +54,7 @@ public final class MessageIngest {
 			return false;
 		}
 		store(hud, classify(hud, IncomingMessage.system(message, false)));
-		return hud.isEnabled();
+		return hud.isChatActive();
 	}
 
 	/**
@@ -65,7 +65,7 @@ public final class MessageIngest {
 	 */
 	public static boolean onClientSystemMessage(YapChatHud hud, Component message) {
 		store(hud, classify(hud, IncomingMessage.client(message)));
-		return hud.isEnabled();
+		return hud.isChatActive();
 	}
 
 	// ── internals ────────────────────────────────────────────────────────────
