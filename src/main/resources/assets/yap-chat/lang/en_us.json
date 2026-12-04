@@ -17,7 +17,7 @@
   "yapchat.ui.tab.advanced": "Advanced",
   "yapchat.ui.enabled.on": "Mod enabled",
   "yapchat.ui.enabled.off": "Mod disabled",
-  "yapchat.ui.enabled.desc": "Turn the whole mod on or off",
+  "yapchat.ui.enabled.desc": "Turn Yap Chat's chat on or off. Bubbles have their own switch",
   "yapchat.ui.reset": "Reset all",
   "yapchat.ui.reset.confirm": "Click again to reset",
   "yapchat.ui.open_config": "Config folder",

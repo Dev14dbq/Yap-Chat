@@ -64,7 +64,7 @@ public final class ChatBubbles {
 		long life = hud.getBubbleSeconds() * 1000L;
 		BUBBLES.values().forEach(d -> d.removeIf(b -> now - b.time > life));
 		BUBBLES.values().removeIf(Deque::isEmpty);
-		if (BUBBLES.isEmpty() || !hud.isEnabled() || !hud.isBubblesEnabled()) return;
+		if (BUBBLES.isEmpty() || !hud.isBubblesEnabled()) return;
 		if (mc.level == null || mc.player == null) return; // HUD layers are skipped anyway when the GUI is hidden (F1)
 
 		int sw = g.guiWidth(), sh = g.guiHeight();
