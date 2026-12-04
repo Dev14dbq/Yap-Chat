@@ -17,7 +17,7 @@
   "yapchat.ui.tab.advanced": "متقدم",
   "yapchat.ui.enabled.on": "المود مفعّل",
   "yapchat.ui.enabled.off": "المود معطّل",
-  "yapchat.ui.enabled.desc": "تشغيل أو إيقاف المود بالكامل",
+  "yapchat.ui.enabled.desc": "تشغيل أو إيقاف دردشة Yap Chat. للفقاعات مفتاح خاص بها",
   "yapchat.ui.reset": "إعادة تعيين الكل",
   "yapchat.ui.reset.confirm": "اضغط مرة أخرى لإعادة التعيين",
   "yapchat.ui.open_config": "مجلد الإعدادات",

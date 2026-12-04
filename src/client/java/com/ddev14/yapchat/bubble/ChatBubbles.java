@@ -69,7 +69,10 @@ public final class ChatBubbles {
 		long life = hud.getBubbleSeconds() * 1000L;
 		BUBBLES.values().forEach(d -> d.removeIf(b -> now - b.time > life));
 		BUBBLES.values().removeIf(Deque::isEmpty);
-		if (BUBBLES.isEmpty() || !hud.isEnabled() || !hud.isBubblesEnabled()) return;
+		drawnLastFrame = 0;
+		// Bubbles have their own switch: they also work with the Yap Chat HUD turned off
+		// (vanilla chat is shown then), for people who only want the bubbles.
+		if (BUBBLES.isEmpty() || !hud.isBubblesEnabled()) return;
 		if (mc.level == null || mc.player == null) return; // HUD layers are skipped anyway when the GUI is hidden (F1)
 
 		Camera cam = mc.gameRenderer.getMainCamera();
@@ -106,6 +109,14 @@ public final class ChatBubbles {
 			drawStack(g, mc.font, pl.bubbles, now, life, hud.getBubbleMaxWidth(), hud.getBubbleOpacity(), hud.getBubbleStyle());
 			g.pose().popMatrix();
 		}
+		drawnLastFrame = placed.size();
+	}
+
+	private static int drawnLastFrame;
+
+	/** How many players had bubbles drawn over them in the last frame (used by tests). */
+	public static int drawnLastFrame() {
+		return drawnLastFrame;
 	}
 
 	/** Newest bubble at the bottom (with the tail), older ones stacked above and dimmer. */
