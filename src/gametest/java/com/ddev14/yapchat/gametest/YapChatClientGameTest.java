@@ -126,6 +126,14 @@ public class YapChatClientGameTest implements FabricClientGameTest {
 			ctx.waitTicks(2);
 			ctx.takeScreenshot("yap-chat-bubble-tooltip");
 			ctx.runOnClient(mc -> com.ddev14.yapchat.YapChatModClient.getHud().setBubbleStyle(com.ddev14.yapchat.bubble.BubbleStyle.DARK));
+			// Bubbles keep working with the Yap Chat HUD switched off (only vanilla chat + bubbles).
+			ctx.runOnClient(mc -> com.ddev14.yapchat.YapChatModClient.getHud().setEnabled(false));
+			ctx.runOnClient(mc -> mc.getConnection().sendChat("bubble with the mod off"));
+			ctx.waitTicks(10);
+			int bubblesOff = ctx.computeOnClient(mc -> com.ddev14.yapchat.bubble.ChatBubbles.drawnLastFrame());
+			ctx.takeScreenshot("yap-chat-bubble-hud-off");
+			ctx.runOnClient(mc -> com.ddev14.yapchat.YapChatModClient.getHud().setEnabled(true));
+			if (bubblesOff < 1) failures.add("FAIL bubbles with the HUD off: no bubble was drawn");
 			ctx.runOnClient(mc -> mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON));
 
 			// "Reset all" resets after two clicks with a real mouse.
