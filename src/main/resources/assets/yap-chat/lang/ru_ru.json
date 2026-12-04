@@ -17,7 +17,7 @@
   "yapchat.ui.tab.advanced": "Дополнительно",
   "yapchat.ui.enabled.on": "Мод включён",
   "yapchat.ui.enabled.off": "Мод выключен",
-  "yapchat.ui.enabled.desc": "Включить или выключить мод целиком",
+  "yapchat.ui.enabled.desc": "Включить или выключить чат Yap Chat. У баблов свой переключатель",
   "yapchat.ui.reset": "Сбросить всё",
   "yapchat.ui.reset.confirm": "Нажми ещё раз для сброса",
   "yapchat.ui.open_config": "Папка конфига",

@@ -17,7 +17,7 @@
   "yapchat.ui.tab.advanced": "Erweitert",
   "yapchat.ui.enabled.on": "Mod aktiv",
   "yapchat.ui.enabled.off": "Mod aus",
-  "yapchat.ui.enabled.desc": "Die ganze Mod ein- oder ausschalten",
+  "yapchat.ui.enabled.desc": "Den Yap-Chat-Chat ein- oder ausschalten. Die Sprechblasen haben einen eigenen Schalter",
   "yapchat.ui.reset": "Alles zurücksetzen",
   "yapchat.ui.reset.confirm": "Nochmal klicken zum Zurücksetzen",
   "yapchat.ui.open_config": "Konfig-Ordner",

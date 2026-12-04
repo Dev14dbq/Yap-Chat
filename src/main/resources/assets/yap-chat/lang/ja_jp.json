@@ -17,7 +17,7 @@
   "yapchat.ui.tab.advanced": "詳細",
   "yapchat.ui.enabled.on": "MOD 有効",
   "yapchat.ui.enabled.off": "MOD 無効",
-  "yapchat.ui.enabled.desc": "MOD全体をオン/オフ",
+  "yapchat.ui.enabled.desc": "Yap Chatのチャットをオン/オフ。吹き出しは別のスイッチで切り替えます",
   "yapchat.ui.reset": "すべてリセット",
   "yapchat.ui.reset.confirm": "もう一度押すとリセット",
   "yapchat.ui.open_config": "設定フォルダー",

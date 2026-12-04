@@ -17,7 +17,7 @@
   "yapchat.ui.tab.advanced": "Avanzado",
   "yapchat.ui.enabled.on": "Mod activo",
   "yapchat.ui.enabled.off": "Mod apagado",
-  "yapchat.ui.enabled.desc": "Activa o desactiva todo el mod",
+  "yapchat.ui.enabled.desc": "Activa o desactiva el chat de Yap Chat. Las burbujas tienen su propio interruptor",
   "yapchat.ui.reset": "Restablecer todo",
   "yapchat.ui.reset.confirm": "Pulsa otra vez para restablecer",
   "yapchat.ui.open_config": "Carpeta de config.",
